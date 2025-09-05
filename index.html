@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SQL Roadmap Checklist</title>
+  <meta name="description" content="Interactive SQL roadmap checklist — track learning with export/import/reset and progress bar." />
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SQL</div>
+        <div>
+          <h1>SQL Roadmap Checklist</h1>
+          <p class="lead">From basics to advanced — tick items as you learn. Progress saved locally.</p>
+        </div>
+      </div>
+
+      <div class="controls" aria-hidden="false">
+        <div class="progress-wrap" title="Progress">
+          <div style="font-size:13px;color:var(--muted)">Progress</div>
+          <div class="progress-bar" id="progressBar"><i id="progressFill"></i></div>
+          <div id="progressPercent" class="progress-text">0%</div>
+        </div>
+
+        <button class="btn" id="exportBtn" title="Export progress">Export</button>
+        <button class="btn ghost" id="importBtn" title="Import progress">Import</button>
+        <button class="btn ghost" id="resetBtn" title="Reset all">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-title">Complete this checklist — top-level topics with expandable subtopics</div>
+
+      <ul class="checklist" id="checklist">
+        <!-- Beginner -->
+        <li class="item" data-id="b-0">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Introduction to Databases" />
+            <div>
+              <div class="item-title">Introduction to Databases & SQL</div>
+              <div class="item-desc">Relational vs non-relational, DBMS basics, client-server model.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="b-0-0"><input type="checkbox" /> <div><strong>What is a Database?</strong><small>CRUD, tables, rows, columns</small></div></li>
+            <li class="sub" data-id="b-0-1"><input type="checkbox" /> <div><strong>Relational vs NoSQL</strong><small>Use-cases and differences</small></div></li>
+            <li class="sub" data-id="b-0-2"><input type="checkbox" /> <div><strong>DBMS examples</strong><small>MySQL, PostgreSQL, SQLite</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="b-1">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="SQL Data Types" />
+            <div>
+              <div class="item-title">SQL Data Types</div>
+              <div class="item-desc">Numeric, text, date/time, boolean and special types.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="b-1-0"><input type="checkbox" /> <div><strong>Numeric types</strong><small>INT, FLOAT, DECIMAL</small></div></li>
+            <li class="sub" data-id="b-1-1"><input type="checkbox" /> <div><strong>Text types</strong><small>CHAR, VARCHAR, TEXT</small></div></li>
+            <li class="sub" data-id="b-1-2"><input type="checkbox" /> <div><strong>Date & Time</strong><small>DATE, TIMESTAMP</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="b-2">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Create & Modify Schema" />
+            <div>
+              <div class="item-title">Create & Modify Schema</div>
+              <div class="item-desc">CREATE, DROP, ALTER statements and constraints basics.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="b-2-0"><input type="checkbox" /> <div><strong>CREATE TABLE</strong><small>Define columns & types</small></div></li>
+            <li class="sub" data-id="b-2-1"><input type="checkbox" /> <div><strong>ALTER & DROP</strong><small>Change or remove schema</small></div></li>
+            <li class="sub" data-id="b-2-2"><input type="checkbox" /> <div><strong>Constraints</strong><small>PRIMARY KEY, NOT NULL</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="b-3">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Insert & Query Data" />
+            <div>
+              <div class="item-title">Insert & Query Data (Basic SELECT)</div>
+              <div class="item-desc">INSERT, SELECT, WHERE, ORDER BY, LIMIT basics.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="b-3-0"><input type="checkbox" /> <div><strong>INSERT</strong><small>Add rows</small></div></li>
+            <li class="sub" data-id="b-3-1"><input type="checkbox" /> <div><strong>SELECT & WHERE</strong><small>Filter rows</small></div></li>
+            <li class="sub" data-id="b-3-2"><input type="checkbox" /> <div><strong>ORDER BY & LIMIT</strong><small>Sort and limit results</small></div></li>
+          </ul>
+        </li>
+
+        <!-- Intermediate -->
+        <li class="item" data-id="i-0">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Filtering & Aggregation" />
+            <div>
+              <div class="item-title">Filtering & Aggregation</div>
+              <div class="item-desc">Aggregate functions, GROUP BY, HAVING and filtering techniques.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="i-0-0"><input type="checkbox" /> <div><strong>Aggregate functions</strong><small>COUNT, SUM, AVG, MIN, MAX</small></div></li>
+            <li class="sub" data-id="i-0-1"><input type="checkbox" /> <div><strong>GROUP BY</strong><small>Group rows to aggregate</small></div></li>
+            <li class="sub" data-id="i-0-2"><input type="checkbox" /> <div><strong>HAVING</strong><small>Filter groups</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="i-1">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Joins" />
+            <div>
+              <div class="item-title">Joins</div>
+              <div class="item-desc">INNER, LEFT, RIGHT, FULL joins and best-practices for joining tables.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="i-1-0"><input type="checkbox" /> <div><strong>INNER JOIN</strong><small>Return matching rows</small></div></li>
+            <li class="sub" data-id="i-1-1"><input type="checkbox" /> <div><strong>LEFT/RIGHT JOIN</strong><small>Preserve left/right table rows</small></div></li>
+            <li class="sub" data-id="i-1-2"><input type="checkbox" /> <div><strong>FULL OUTER JOIN</strong><small>All rows from both tables</small></div></li>
+            <li class="sub" data-id="i-1-3"><input type="checkbox" /> <div><strong>Self joins & cross joins</strong><small>Special join patterns</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="i-2">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Subqueries & CTEs" />
+            <div>
+              <div class="item-title">Subqueries & CTEs</div>
+              <div class="item-desc">Nested queries and WITH (Common Table Expressions) for readability.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="i-2-0"><input type="checkbox" /> <div><strong>Subqueries</strong><small>Nested SELECT statements</small></div></li>
+            <li class="sub" data-id="i-2-1"><input type="checkbox" /> <div><strong>CTEs</strong><small>WITH ... AS ( )</small></div></li>
+            <li class="sub" data-id="i-2-2"><input type="checkbox" /> <div><strong>Correlated subqueries</strong><small>Depends on outer query</small></div></li>
+          </ul>
+        </li>
+
+        <!-- Advanced -->
+        <li class="item" data-id="a-0">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Indexes & Performance" />
+            <div>
+              <div class="item-title">Indexes & Performance Tuning</div>
+              <div class="item-desc">Indexes, explain plans, query optimization strategies.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="a-0-0"><input type="checkbox" /> <div><strong>Indexes</strong><small>B-tree, hash, composite indexes</small></div></li>
+            <li class="sub" data-id="a-0-1"><input type="checkbox" /> <div><strong>EXPLAIN / EXPLAIN ANALYZE</strong><small>Read execution plans</small></div></li>
+            <li class="sub" data-id="a-0-2"><input type="checkbox" /> <div><strong>Query optimization</strong><small>Rewrite queries, avoid full scans</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="a-1">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Transactions & Concurrency" />
+            <div>
+              <div class="item-title">Transactions & Concurrency</div>
+              <div class="item-desc">ACID properties, isolation levels, locking and deadlocks.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="a-1-0"><input type="checkbox" /> <div><strong>Transactions</strong><small>BEGIN, COMMIT, ROLLBACK</small></div></li>
+            <li class="sub" data-id="a-1-1"><input type="checkbox" /> <div><strong>Isolation levels</strong><small>Read uncommitted → serializable</small></div></li>
+            <li class="sub" data-id="a-1-2"><input type="checkbox" /> <div><strong>Locking</strong><small>Row vs table locks</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="a-2">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Stored Procedures & Security" />
+            <div>
+              <div class="item-title">Stored Procedures, Views & Security</div>
+              <div class="item-desc">Views, stored procs, triggers, users, roles and permissions.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="a-2-0"><input type="checkbox" /> <div><strong>Views</strong><small>CREATE VIEW</small></div></li>
+            <li class="sub" data-id="a-2-1"><input type="checkbox" /> <div><strong>Stored Procedures</strong><small>Encapsulate logic</small></div></li>
+            <li class="sub" data-id="a-2-2"><input type="checkbox" /> <div><strong>GRANT / REVOKE</strong><small>Permissions</small></div></li>
+          </ul>
+        </li>
+
+        <li class="item" data-id="a-3">
+          <div class="item-header">
+            <input type="checkbox" class="item-checkbox" aria-label="Window Functions & Advanced SQL" />
+            <div>
+              <div class="item-title">Window Functions & Advanced SQL</div>
+              <div class="item-desc">ROW_NUMBER, RANK, LEAD/LAG, partitioning and CUBE/ROLLUP.</div>
+            </div>
+          </div>
+          <ul class="sublist">
+            <li class="sub" data-id="a-3-0"><input type="checkbox" /> <div><strong>Window functions</strong><small>ROW_NUMBER, RANK, PARTITION BY</small></div></li>
+            <li class="sub" data-id="a-3-1"><input type="checkbox" /> <div><strong>CTE recursion</strong><small>Recursive queries</small></div></li>
+            <li class="sub" data-id="a-3-2"><input type="checkbox" /> <div><strong>Partitioning</strong><small>Table partition strategies</small></div></li>
+          </ul>
+        </li>
+      </ul>
+    </main>
+
+    <footer>Tip: press <strong>/</strong> to focus the page. Use Export/Import to move progress between devices.</footer>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json" style="display:none" />
+
+  <script src="script.js">
+
+  </script>
+</body>
+</html>
